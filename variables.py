@@ -15,40 +15,38 @@ print("Главние актёры:", main_actors)
 
 name = "Tom"
 print(name)
-name= "Bob"
+name = "Bob"
 print("изменил имя на", name)
 
 # Задание 3
 
-a=b=c=10
+a = b = c = 10
 print("до изменения а =", a, "до изменения b =", b, "до изменения c =", c)
-a+=5
-b+=5
-c+=5
+c += 5
 print("после изменения а =", a, "после изменения b =", b, "после изменения c =", c)
 
 # Задание 4
 
 a, b, c = "Tom", "Bob", "Jake"
-print("a =", a, "b =", b, "c =",c)
+print("a =", a, "b =", b, "c =", c)
 
 # Задание 5
 
 a = 10
-b= 5.5
-sum_result = a+b
-print("Сумма ",sum_result)
-sub_result = a-b
+b = 5.5
+sum_result = a + b
+print("Сумма ", sum_result)
+sub_result = a - b
 print("Вычетание ", sub_result)
-mul_result = a*b
+mul_result = a * b
 print("Умножение ", mul_result)
-div_result = a/b
+div_result = a / b
 print("Деление ", div_result)
-pow_result = a**b
+pow_result = a ** b
 print("В степень", pow_result)
-floor_div_result = a//b
+floor_div_result = a // b
 print("Целочисленное деление ", floor_div_result)
-mod_result = a%b
+mod_result = a % b
 print("Остаток от деления ", mod_result)
 
 # Задание 6
@@ -67,14 +65,12 @@ print(c)
 
 name = "Python"
 x = "Hello"
-sum_result = x+name
+sum_result = x + name
 print(sum_result)
 
-mul_result = 3*name
+mul_result = 3 * name
 print(mul_result)
 
 y = 10
 z = "10"
-z = int(z)
-sum_result = y+z
-print(sum_result)
+print(y + int(z))
