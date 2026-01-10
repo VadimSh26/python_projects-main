@@ -1,7 +1,6 @@
 # Блок 1. Методы списка
 # Туристы готовятся к походу. Им важно перераспределить нагрузку в рюкзаке правильно. Давай поможем им
 # сделать рюкзак более комфортным во время похода.
-from webbrowser import BackgroundBrowser
 
 backpack = ['палатка', 'спальник', 'рюкзак', 'горелка', 'дождевик', 'фонарик', 'карта', 'компас', 'спички', 'горелка',
             'телевизор', 'фонарик']
@@ -9,9 +8,7 @@ backpack = ['палатка', 'спальник', 'рюкзак', 'горелк�
 print(1.1)
 # Задание 1.1. Замени карту из списка на навигатор, отобрази содержимое рюкзака.
 
-x = backpack.index("карта")
-backpack.remove("карта")
-backpack.insert(x, "навигатор")
+backpack[6] = "навигатор"
 print(backpack)
 
 print(1.2)
@@ -93,11 +90,9 @@ print(1.11)
 # и переложи во второй рюкзак. Отобрази содержимое обоих рюкзаков на экране.
 
 backpack = backpack[::-1]
-first5 = backpack[0:5]
-while first5:
-    item = first5.pop()
-    backpack_b.append(item)
-    backpack.remove(item)
+first5 = backpack[:5]
+backpack_b = backpack_b + first5
+backpack = backpack[5:]
 print(backpack)
 print(backpack_b)
 
@@ -109,47 +104,30 @@ backpack = ['фонарик', 'горелка', 'фонарик', 'спички'
 print(2.1)
 # Задание 2.1. Создай список, содержащий длины названий предметов из рюкзака, и отобрази его на экране.
 
-SpisokDlin = []
-x = backpack[:]
-x.reverse()
-while x:
-    item = x.pop()
-    SpisokDlin.append(len(item))
+SpisokDlin = [len(item) for item in backpack]
 print(SpisokDlin)
 
 print(2.2)
 # Задание 2.2. Создай список вещей рюкзака, длина слов которых является чётной, и отобрази его на экране.
 
-SpisokChetnVeshei = []
-x = backpack[:]
-while x:
-    item = x.pop()
-    if len(item) % 2 == 0:
-        SpisokChetnVeshei.append(item)
+SpisokChetnVeshei = [item for item in backpack if len(item) % 2 == 0]
 print(SpisokChetnVeshei)
 
 print(2.3)
-# Задание 2.3. Используя range(), создай список из строк в формате "индекс: слово" (где слово — это предмет из рюкзака)
-# и отобрази его на экране.
+# Задание 2.3. Используя range(), создай список из строк в формате "индекс: слово" (где слово — это предмет
+# из рюкзака) и отобрази его на экране.
 
-for i in range(len(backpack)):  # без ии не додумался бы, что в range можно запихнуть длину
-    x = (f"{i}: {backpack[i]}")
-    print(x)
+IndexSlovo = [f"{i}: {backpack[i]}" for i in range(len(backpack))]
+print("\n".join(IndexSlovo))
 
 print(2.4)
 # Задание 2.4. Разверни каждое слово в рюкзаке, отобрази содержимое рюкзака.
 
-for i in range(len(backpack)):
-    backpack[i] = backpack[i][::-1]
-print(backpack)
+Razvorot = [item[::-1] for item in backpack]
+print(Razvorot)
 
 print(2.5)
 # Задание 2.5. Создай список первых букв каждого слова, отобрази его на экране.
 
-backpack = ['фонарик', 'горелка', 'фонарик', 'спички', 'спальник', 'рюкзак', 'навигатор']
-SpisokPervBukv = []
-x = backpack[:]
-for i in range(len(backpack)):
-    x[i] = x[i][0:1:]
-    SpisokPervBukv.append(x[i])
-print(SpisokPervBukv)
+SpisokPervih = [item[0:1] for item in backpack]
+print(SpisokPervih)
