@@ -8,7 +8,8 @@ backpack = ['палатка', 'спальник', 'рюкзак', 'горелк�
 print(1.1)
 # Задание 1.1. Замени карту из списка на навигатор, отобрази содержимое рюкзака.
 
-backpack[6] = "навигатор"
+x = backpack.index("карта")
+backpack.insert(x, "навигатор")
 print(backpack)
 
 print(1.2)
@@ -129,5 +130,5 @@ print(Razvorot)
 print(2.5)
 # Задание 2.5. Создай список первых букв каждого слова, отобрази его на экране.
 
-SpisokPervih = [item[0:1] for item in backpack]
+SpisokPervih = [item[0] for item in backpack]
 print(SpisokPervih)
