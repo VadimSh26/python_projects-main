@@ -1,3 +1,5 @@
+import random
+
 # Блок 1. Применение декораторов, тема «Кулинария»
 # Задание 1.1
 # Создай декоратор, который перед выполнением функции приготовления блюда выводит на экран строку
@@ -37,8 +39,8 @@ print(1.2)
 def repeat(func):
     def wrapper(n, meal):
         for i in range(n):
-            func(n, meal)
             print(f'{meal}: порция {i + 1}')
+            func(n, meal)
 
     return wrapper
 
@@ -63,7 +65,8 @@ print(1.3)
 
 def log_ingredients(func):
     def wrapper(meal, **ingredients):
-        print(list(ingredients.items()))
+        for key, value in ingredients.items():
+            print(key, value)
         func(meal, **ingredients)
 
     return wrapper
@@ -123,7 +126,7 @@ def dek(func):
 
 @dek
 def stoimost_i(*price):
-    print(f'{len(price)} ингредиентов куплено на сумму {sum(price)}')
+    print(f'{len(price)} ингредиентов куплено')
 
 
 stoimost_i(100, 200, 300)
@@ -138,27 +141,28 @@ stoimost_i(100, 200, 300)
 # Примени декоратор к функции и вызови её.
 print(2.1)
 
-film_ratings = {"Дюна": 9, "Матрица": 10, "Начало": 7, "Терминатор": 10, "Крёстный отец": 9, "Ёлки 5": 5}
+film_ratings = {"Дюна": 9, "Матрица": 10, "Начало": 7, "Терминатор": 10,
+                "Крёстный отец": 9, "Ёлки 5": 5}
 
 
 def dec(func):
-    def wrapper(porog: int):
+    def wrapper(film_ratings, target_rating: int):
         global films
         films = []
         for key, value in film_ratings.items():
-            if value >= porog:
+            if value >= target_rating:
                 films.append(key)
-        func(porog)
+        func(film_ratings, target_rating)
 
     return wrapper
 
 
 @dec
-def filtr(porog: int):
+def filtr(film_ratings, target_rating: int):
     print(f'"Отфильтрованные фильмы: {films}')
 
 
-filtr(porog=7)
+filtr(film_ratings, target_rating=7)
 
 # Задание 2.2
 # Создай декоратор, который измеряет среднюю длительность фильмов и отображает её на экране.
@@ -196,13 +200,12 @@ films(durations)
 # Примени декоратор к функции и вызови её с несколькими ценами.
 # Чтобы добавить случайную скидку, используй модуль random.
 print(2.3)
-import random
 
 
 def dec(func):
     def wrapper(*prices):
-        sale = random.randint(1, 50)
-        print(f'Скидка: {random.randint(1, 50)} руб, Итого: {sum(prices) - sale} руб')
+        sale = random.randint(75, 100) / 100
+        print(f'Скидка: {round(sum(prices) - sum(prices) * sale)} руб, Итого: {sum(prices) * sale} руб')
         func(*prices)
 
     return wrapper
@@ -257,10 +260,10 @@ schedule = {"Дюна": "18:00", "Матрица": "20:30", "Интерстел�
 
 
 def dec(func):
-    def wrapper(film, vrem: str):
-        for key, value in schedule.items():
-            if key == film and value == vrem:
-                return func(film, vrem)
+    def wrapper(film, schedule):
+        for key in schedule.keys():
+            if key == film:
+                return func(film, schedule)
 
         print('Фильма нет в расписании')
 
@@ -268,9 +271,9 @@ def dec(func):
 
 
 @dec
-def film_time(film, vrem: str):
-    print(f'Фильм {film} начнется в {vrem}')
+def film_time(film, schedule):
+    print(f'Фильм {film} начнется в {schedule[film]}')
 
 
-film_time("Форрест Гамп", "17:30")
-film_time("Интерстеллар", "23:00")
+film_time("Форрест Гамп", schedule)
+film_time("Интерстеллар", schedule)
