@@ -148,10 +148,8 @@ film_ratings = {"Дюна": 9, "Матрица": 10, "Начало": 7, "Тер�
 def dec(func):
     def wrapper(film_ratings, target_rating: int):
         global films
-        films = []
-        for key, value in film_ratings.items():
-            if value >= target_rating:
-                films.append(key)
+        films = [key for key, value in film_ratings.items() if value >= target_rating]
+
         func(film_ratings, target_rating)
 
     return wrapper
