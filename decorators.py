@@ -147,20 +147,19 @@ film_ratings = {"Дюна": 9, "Матрица": 10, "Начало": 7, "Тер�
 
 def dec(func):
     def wrapper(film_ratings, target_rating: int):
-        global films
         films = [key for key, value in film_ratings.items() if value >= target_rating]
 
-        func(film_ratings, target_rating)
+        func(films)
 
     return wrapper
 
 
 @dec
-def filtr(film_ratings, target_rating: int):
+def filtered_films(films):
     print(f'"Отфильтрованные фильмы: {films}')
 
 
-filtr(film_ratings, target_rating=7)
+filtered_films(film_ratings, target_rating=8)
 
 # Задание 2.2
 # Создай декоратор, который измеряет среднюю длительность фильмов и отображает её на экране.
